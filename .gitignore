@@ -1,0 +1,7 @@
+
+.vscode
+.env
+.idea
+
+envs/dev/*
+!envs/dev/.gitkeep

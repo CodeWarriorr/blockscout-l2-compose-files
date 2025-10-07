@@ -1,0 +1,10 @@
+services:
+  frontend:
+    pull_policy: always
+    platform: linux/amd64
+    restart: always
+    container_name: "frontend"
+    env_file:
+      - envs/${ENV_DIR:-default}/frontend.env
+    profiles:
+      - frontend

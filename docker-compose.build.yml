@@ -1,0 +1,31 @@
+
+include:
+  - docker-compose.base.yml
+
+services:
+  backend:
+    extends:
+      file: docker-compose.be.yml
+      service: backend
+    build:
+      context: ./blockscout
+      dockerfile: docker/Dockerfile
+      args:
+        RELEASE_VERSION: 9.1.1
+        CHAIN_TYPE: optimism
+    ports:
+      - 4000:4000
+
+  frontend:
+    extends:
+      file: docker-compose.fe.yml
+      service: frontend
+    build:
+      context: ./blockscout-frontend
+      dockerfile: Dockerfile
+    ports:
+      - 3000:3000
+
+volumes:
+  backend-logs:
+  backend-dets:

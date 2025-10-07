@@ -1,0 +1,25 @@
+
+include:
+  - docker-compose.base.yml
+
+services:
+  backend:
+    extends:
+      file: docker-compose.be.yml
+      service: backend
+    image: ghcr.io/blockscout/blockscout-optimism:${BACKEND_DOCKER_TAG:-latest}
+    ports:
+      - 4000:4000
+
+  frontend:
+    extends:
+      file: docker-compose.fe.yml
+      service: frontend
+    image: ghcr.io/blockscout/frontend:${FRONTEND_DOCKER_TAG:-latest}
+    ports:
+      - 3000:3000
+
+volumes:
+  backend-logs:
+  backend-dets:
+

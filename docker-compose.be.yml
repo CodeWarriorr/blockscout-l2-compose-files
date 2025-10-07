@@ -1,0 +1,29 @@
+services:
+  backend:
+    pull_policy: always
+    restart: always
+    stop_grace_period: 5m
+    container_name: "backend"
+    command: sh -c "bin/blockscout eval \"Elixir.Explorer.ReleaseTasks.create_and_migrate()\" && bin/blockscout start"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4000/api/health/readiness"]
+      interval: 1m30s
+      timeout: 30s
+      retries: 5
+      start_period: 30s
+    env_file:
+      - envs/${ENV_DIR:-default}/backend.env
+    volumes:
+      - backend-logs:/app/logs/
+      - backend-dets:/app/dets/
+    depends_on:
+      - db
+      - redis-db
+    links:
+      - db:database
+    profiles:
+      - backend
+
+volumes:
+  backend-logs:
+  backend-dets:
