@@ -1,9 +1,6 @@
-[submodule "blockscout"]
-	path = blockscout
-	url = git@github.com:CodeWarriorr/blockscout-arkiv.git
 [submodule "blockscout-rs"]
 	path = blockscout-rs
-	url = git@github.com:CodeWarriorr/blockscout-rs-arkiv.git
+	url = git@github.com:Arkiv-Network/blockscout-rs-neti.git
 [submodule "blockscout-frontend"]
 	path = blockscout-frontend
-	url = git@github.com:CodeWarriorr/blockscout-frontend-arkiv.git
+	url = git@github.com:Arkiv-Network/blockscount-l2-frontend.git
