@@ -3,7 +3,7 @@ services:
     pull_policy: always
     restart: always
     stop_grace_period: 5m
-    container_name: "backend"
+    container_name: backend-l2
     command: sh -c "bin/blockscout eval \"Elixir.Explorer.ReleaseTasks.create_and_migrate()\" && bin/blockscout start"
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:4000/api/health/readiness"]

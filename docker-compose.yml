@@ -9,7 +9,7 @@ services:
       service: backend
     image: ghcr.io/blockscout/blockscout-optimism:${BACKEND_DOCKER_TAG:-latest}
     ports:
-      - 4000:4000
+      - 4010:4000
 
   frontend:
     extends:
@@ -17,7 +17,7 @@ services:
       service: frontend
     image: ghcr.io/blockscout/frontend:${FRONTEND_DOCKER_TAG:-latest}
     ports:
-      - 3000:3000
+      - 3010:3000
 
 volumes:
   backend-logs:

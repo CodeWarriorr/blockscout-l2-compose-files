@@ -1,7 +1,7 @@
 services:
   op-init-geth:
     image: us-docker.pkg.dev/oplabs-tools-artifacts/images/op-geth:v1.101602.3
-    container_name: op-init-geth
+    container_name: op-init-geth-l2
     entrypoint: []
     command:
       - /bin/sh
@@ -39,16 +39,16 @@ services:
     image: us-docker.pkg.dev/oplabs-tools-artifacts/images/op-geth:v1.101602.3
     restart: unless-stopped
     stop_grace_period: 5m
-    container_name: "op-geth"
+    container_name: op-geth-l2
     depends_on:
       op-init-geth:
         condition: service_completed_successfully
     env_file:
       - envs/${ENV_DIR:-default}/node.env
     ports:
-      - 8545:8545
-      - 8546:8546
-      - 8551:8551
+      - 8555:8545
+      - 8556:8546
+      - 8561:8551
     command:
       - --networkid=393530
       - --datadir=/geth
@@ -82,7 +82,7 @@ services:
     image: us-docker.pkg.dev/oplabs-tools-artifacts/images/op-node:v1.13.7
     restart: unless-stopped
     stop_grace_period: 5m
-    container_name: "op-node"
+    container_name: op-node-l2
     depends_on:
       op-init-geth:
         condition: service_completed_successfully
@@ -91,8 +91,8 @@ services:
     env_file:
       - envs/${ENV_DIR:-default}/node.env
     ports:
-      - 9545:9545
-      - 7300:7300
+      - 9565:9545
+      - 7310:7300
     command:
       - op-node
       - --l1=https://eth-hoodi.g.alchemy.com/v2/Fm95eW9pPRpgfHHFbxZED
