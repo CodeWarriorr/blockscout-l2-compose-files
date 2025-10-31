@@ -34,7 +34,7 @@ services:
       - jwt_shared:/jwt
       - op_geth_data:/geth
       - ./config/hoodi-genesis.json:/config/genesis.json:ro
-  
+
   op-geth:
     image: us-docker.pkg.dev/oplabs-tools-artifacts/images/op-geth:v1.101602.3
     restart: unless-stopped
@@ -43,8 +43,6 @@ services:
     depends_on:
       op-init-geth:
         condition: service_completed_successfully
-    env_file:
-      - envs/${ENV_DIR:-default}/node.env
     ports:
       - 8555:8545
       - 8556:8546
@@ -77,7 +75,6 @@ services:
       - op_geth_data:/geth
       - jwt_shared:/jwt
 
-
   op-node:
     image: us-docker.pkg.dev/oplabs-tools-artifacts/images/op-node:v1.13.7
     restart: unless-stopped
@@ -88,8 +85,6 @@ services:
         condition: service_completed_successfully
       op-geth:
         condition: service_started
-    env_file:
-      - envs/${ENV_DIR:-default}/node.env
     ports:
       - 9565:9545
       - 7310:7300
@@ -124,3 +119,4 @@ volumes:
   jwt_shared:
   op_geth_data:
   op_node_data:
+
