@@ -1,6 +1,6 @@
 services:
   op-init-geth:
-    image: us-docker.pkg.dev/oplabs-tools-artifacts/images/op-geth:v1.101602.3
+    image: us-docker.pkg.dev/oplabs-tools-artifacts/images/op-geth:v1.101603.2
     container_name: op-init-geth-l2
     entrypoint: []
     command:
@@ -36,7 +36,7 @@ services:
       - ./config/hoodi-genesis.json:/config/genesis.json:ro
 
   op-geth:
-    image: us-docker.pkg.dev/oplabs-tools-artifacts/images/op-geth:v1.101602.3
+    image: us-docker.pkg.dev/oplabs-tools-artifacts/images/op-geth:v1.101603.2
     restart: unless-stopped
     stop_grace_period: 5m
     container_name: op-geth-l2
@@ -76,7 +76,7 @@ services:
       - jwt_shared:/jwt
 
   op-node:
-    image: us-docker.pkg.dev/oplabs-tools-artifacts/images/op-node:v1.13.7
+    image: us-docker.pkg.dev/oplabs-tools-artifacts/images/op-node:v1.16.0
     restart: unless-stopped
     stop_grace_period: 5m
     container_name: op-node-l2
@@ -119,4 +119,3 @@ volumes:
   jwt_shared:
   op_geth_data:
   op_node_data:
-
